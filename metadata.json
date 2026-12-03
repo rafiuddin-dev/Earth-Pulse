@@ -1,0 +1,6 @@
+{
+  "name": "Earth Pulse",
+  "description": "Real-time environmental telemetry, sustainable forestry insights from Earth Pulse, new article push alerts, and personal carbon footprint tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
