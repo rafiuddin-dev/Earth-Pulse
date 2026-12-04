@@ -1,42 +1,42 @@
 # 🌍 Earth Pulse
 
-**Environmental Telemetry, Conservation & Carbon Tracker**
+**Environmental telemetry, conservation guidance, and a personal carbon tracker — made easier to explore.**
 
-[![Live App](https://shields.io)](https://earth-pulse-24.ai.studio)
+Earth Pulse brings together live air-quality and weather readings, conservation tips, environmental articles, and a locally saved carbon footprint tracker.
 
----
+## Highlights
 
-## 📖 Overview
+- **Live environmental pulse:** Explore air quality and weather across sentinel stations or use your current location.
+- **Article discovery:** Search dispatches, filter by topic, read in-app, and share stories.
+- **Carbon tracker:** Estimate an annual footprint, record everyday actions, and share a progress card.
+- **Conservation tips:** Find practical actions and track completed tips.
+- **Installable and offline-friendly:** Use the progressive web app and receive article alerts when supported.
+- **Quick navigation:** Press `1`–`4` to jump between sections, or press `?` for the shortcut guide. Keyboard shortcuts are paused while typing.
 
-**Earth Pulse** is an interactive web platform built to track environmental telemetry, support ecological conservation, and monitor carbon footprints. It brings critical climate and sustainability metrics together in one accessible dashboard so users can turn environmental data into informed action.
+## Run locally
 
-🔗 **Explore the live platform:** [https://earth-pulse-24.ai.studio](https://earth-pulse-24.ai.studio)
+Requirements: Node.js 20+ (or a compatible Bun installation).
 
----
+```bash
+npm install
+npm run dev
+```
 
-## ✨ Core Modules
+Open the local URL printed by the server. To create and serve a production build:
 
-* **📡 Environmental Telemetry**
-  Monitor real-time environmental indicators, climate trends, and ecosystem health metrics through a clean, data-driven interface.
+```bash
+npm run build
+npm start
+```
 
-* **🌿 Conservation Tracker**
-  Track biodiversity initiatives, protected habitats, and ongoing ecological preservation efforts.
+## Configuration
 
-* **👣 Carbon Footprint & Emissions Monitor**
-  Calculate, analyze, and track carbon output to identify reduction opportunities and measure sustainability goals.
+Copy `.env.example` to `.env` to configure optional web-push keys. Without persistent VAPID keys, the server generates temporary keys at startup; push subscriptions will not remain valid across restarts. Environmental telemetry and articles use upstream services, so those live features require network access.
 
----
+## Privacy notes
 
-## 🚀 How to Use
+Carbon tracker entries and profile settings are stored in the browser's local storage. Location is requested only when you choose **Use My Location** and is used to request the corresponding environmental readings.
 
-Earth Pulse runs directly in your browser with no local setup required:
+## Feedback
 
-1. Open the live application at **[earth-pulse-24.ai.studio](https://earth-pulse-24.ai.studio)**.
-2. Select a module (**Telemetry**, **Conservation**, or **Carbon Tracker**) from the dashboard.
-
-
----
-
-## 📬 Feedback & Contact
-
-Have suggestions, feedback, or questions about **Earth Pulse**? Feel free to open an issue in this repository or reach out directly through my GitHub profile.
+Please open a GitHub issue with a bug report or feature suggestion.
