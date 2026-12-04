@@ -19,6 +19,7 @@ interface PushNotificationPayload {
 
 interface SWGlobalScope {
   __WB_MANIFEST: Array<SWManifestEntry | string>;
+  location: {origin: string};
   skipWaiting: () => Promise<void>;
   clients: {
     claim: () => Promise<void>;
@@ -131,22 +132,37 @@ registerRoute(
     waitUntil: (promise: Promise<unknown>) => void;
   }) => {
     event.notification.close();
-    const rawUrl = event.notification.data?.url || '/';
-    const targetUrl = rawUrl.startsWith('/') ? rawUrl : '/';
+    const scope = self as unknown as SWGlobalScope;
+    const origin = scope.location.origin;
+    let targetUrl = '/';
+
+    try {
+      const parsedUrl = new URL(event.notification.data?.url || '/', origin);
+      if (parsedUrl.origin === origin) {
+        targetUrl = `${parsedUrl.pathname}${parsedUrl.search}${parsedUrl.hash}`;
+      }
+    } catch {
+      // Ignore malformed notification links and open the app root instead.
+    }
 
     event.waitUntil(
       (async () => {
-        const windowClients = await (self as unknown as SWGlobalScope).clients.matchAll({type: 'window', includeUncontrolled: true});
+        const windowClients = await scope.clients.matchAll({type: 'window', includeUncontrolled: true});
         for (const client of windowClients) {
-          if ('focus' in client) {
-            await client.focus();
-            if ('navigate' in client && targetUrl !== '/') {
-              await client.navigate(targetUrl);
-            }
-            return;
+          await client.focus();
+          const currentUrl = new URL(client.url);
+          const destination = new URL(targetUrl, origin);
+          if (
+            currentUrl.origin !== destination.origin ||
+            currentUrl.pathname !== destination.pathname ||
+            currentUrl.search !== destination.search ||
+            currentUrl.hash !== destination.hash
+          ) {
+            await client.navigate(targetUrl);
           }
+          return;
         }
-        await (self as unknown as SWGlobalScope).clients.openWindow(targetUrl);
+        await scope.clients.openWindow(targetUrl);
       })(),
     );
   },
